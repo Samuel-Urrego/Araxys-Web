@@ -1,73 +1,155 @@
 <div align="center">
-  <img src="./public/araxyslogo.png" alt="Araxys Logo" width="120" />
-  <h1>Araxys Documentation — v0.14.0</h1>
-  <p>Official documentation for the Araxys security library — AWS WAF Bridge, Threat Intelligence, GraphQL Security, Headers Audit, Secrets Rotation.</p>
+  <img src="./public/araxyslogo.png" alt="Araxys logo" width="110" />
+  <h1>Araxys Docs</h1>
+  <p><strong>Official documentation site for <a href="https://github.com/Samuel-Urrego/Araxys">Araxys</a> — plug &amp; play security for FastAPI.</strong></p>
+  <p>25 static pages · 21 module guides · dark-first · instant Pagefind search · built with Astro 6 and Tailwind CSS v4</p>
 
-  [![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
-  [![Tailwind CSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-  [![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
-  [![pnpm](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge&logo=pnpm&logoColor=f69220)](https://pnpm.io)
-  [![Pagefind](https://img.shields.io/badge/pagefind-%23FF6B6B.svg?style=for-the-badge&logo=pagefind&logoColor=white)](https://pagefind.app)
+  [![Astro](https://img.shields.io/badge/astro-6.3-%23BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+  [![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4-%2338B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+  [![Pagefind](https://img.shields.io/badge/pagefind-1.5-%23FF6B6B?style=flat-square)](https://pagefind.app)
+  [![Vercel](https://img.shields.io/badge/vercel-static-%23000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com)
+  [![pnpm](https://img.shields.io/badge/pnpm-%234a4a4a?style=flat-square&logo=pnpm&logoColor=f69220)](https://pnpm.io)
+  [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 </div>
+
+<p align="center">
+  <a href="./public/media/araxysweb-overview.mp4"><img src="./public/media/araxysweb-overview.png" alt="Watch the 12-second Araxys-Web overview" width="760"></a>
+  <br>
+  <sub><a href="./public/media/araxysweb-overview.mp4">▶ Watch the 12-second site tour (1280×720 MP4)</a></sub>
+</p>
 
 ---
 
-## 🛡️ About Araxys Web
+## What is this?
 
-Documentation site for the **Araxys** security library (v0.14.0). Covers 22+ security modules including the latest: AWS WAF Bridge, Threat Intelligence Feeds, GraphQL Security, Security Headers Audit, and Dynamic Secrets Rotation. Built with speed, security, and aesthetics in mind.
+Araxys-Web is the documentation site for **Araxys v0.14.0**. It turns the library's guides into a
+fast static reference: an introduction, **21 module guides**, a complete configuration
+reference, CLI usage and a "What's New" changelog — **25 pages in total**, written as `.astro`
+files and shipped as pre-rendered HTML with a client-side search index.
 
-## ✨ Features
+| | |
+|---|---|
+| **Framework** | Astro `^6.3.3` (`output: 'static'`, `@astrojs/vercel` adapter) |
+| **Styling** | Tailwind CSS v4 via `@tailwindcss/vite` |
+| **Search** | Pagefind `^1.5.2`, indexed after build into `.vercel/output/static` |
+| **UI** | Dark-first design, Geist typeface, Material Symbols icons, 44px touch targets |
+| **Deploy** | Static output on Vercel with Web Analytics enabled |
+| **Package manager** | pnpm (Node.js 22.12+ required by Astro 6) |
 
-- 🚀 **Astro 6 + Tailwind CSS v4**: Cutting-edge tech stack for maximum performance.
-- 🔍 **Pagefind Search**: Lightning-fast, static search indexing for offline-capable documentation.
-- 🎨 **Dark-first Design**: Sleek dark-mode interface with Material Symbols and the Geist typeface.
-- 📱 **Fully Responsive**: WCAG-compliant touch targets (44px), adaptive tables, and mobile-first layout.
-- ⚡ **Vercel Native**: Ready for instant edge deployment with Vercel Web Analytics.
+---
 
-## 🛠️ Local Development
+## Architecture
 
-Araxys Web uses **pnpm** as its primary package manager.
+<p align="center">
+  <img src="./public/araxysweb-overview.svg" alt="Araxys-Web build flow: Astro source pages and DocsLayout are built with astro build, indexed by Pagefind, and served as static files from Vercel" width="100%">
+</p>
 
-### Prerequisites
+```text
+src/pages/*.astro ──▶ astro build ──▶ .vercel/output/static ──▶ pagefind --site … ──▶ Vercel static CDN ──▶ browser
+        ▲                    ▲
+  DocsLayout.astro      Tailwind v4 + public/ assets (logos, diagram, media)
+```
 
-- **Node.js**: v22.12.0 or higher (Required for Astro v6)
-- **pnpm**: Latest version
+`pnpm build` runs `astro build && pagefind --site .vercel/output/static`, so the search index
+always matches the HTML that is deployed. There is no server runtime and no database.
 
-### Setup
+---
+
+## Pages
+
+| Group | Pages |
+|---|---|
+| **Start here** | [Introduction](./src/pages/index.astro) |
+| **Module guides (21)** | [API keys](./src/pages/api-keys.astro) · [Audit logging](./src/pages/audit-logging.astro) · [Brute force protection](./src/pages/brute-force-protection.astro) · [CORS policy](./src/pages/cors-policy.astro) · [CSRF protection](./src/pages/csrf-protection.astro) · [Honeypot](./src/pages/honeypot.astro) · [IP access control](./src/pages/ip-access-control.astro) · [JWT auth](./src/pages/jwt-auth.astro) · [Malware scanning](./src/pages/malware-scanning.astro) · [OIDC discovery](./src/pages/oidc-discovery.astro) · [OpenTelemetry](./src/pages/opentelemetry.astro) · [Prometheus metrics](./src/pages/prometheus-metrics.astro) · [Prompt injection](./src/pages/prompt-injection.astro) · [Rate limiting](./src/pages/rate-limiting.astro) · [Redis Sentinel & Cluster](./src/pages/redis-sentinel-cluster.astro) · [Sanitization](./src/pages/sanitization.astro) · [Secure headers](./src/pages/secure-headers.astro) · [Security webhooks](./src/pages/security-webhooks.astro) · [Session management](./src/pages/session-management.astro) · [WebAuthn / passkeys](./src/pages/webauthn-passkeys.astro) · [XXE protection](./src/pages/xxe-protection.astro) |
+| **Reference** | [Configuration](./src/pages/configuration.astro) · [CLI](./src/pages/cli.astro) |
+| **Changelog** | [What's New](./src/pages/whats-new.astro) |
+
+> **Scope note:** the v0.14.0 additions — AWS WAF Bridge, Threat Intelligence Feeds, GraphQL
+> Security, Security Headers Audit and Dynamic Secrets Rotation — are currently documented on
+> the [What's New](./src/pages/whats-new.astro) and [Configuration](./src/pages/configuration.astro)
+> pages rather than in dedicated guides. The library README and `docs/` cover them module by
+> module.
+
+---
+
+## Local development
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Start development server
+# Start the dev server (astro dev)
 pnpm dev
+
+# Production build + static search index
+pnpm build
+
+# Preview the production build
+pnpm preview
 ```
 
-### Build & Index
+`pnpm build` writes the static output to `.vercel/output/static` and then runs Pagefind
+against that directory — if search returns nothing locally, the Pagefind step did not run.
 
-The search engine requires an indexing step after the build:
+### Project layout
+
+```text
+├── public/
+│   ├── araxyslogo.png / araxyslogo-nobg.png / favicon-32x32.png
+│   ├── araxysweb-overview.svg        # architecture diagram used in this README
+│   └── media/
+│       ├── araxysweb-overview.mp4    # 12 s site tour (1280×720, H.264)
+│       └── araxysweb-overview.png    # poster frame
+├── src/
+│   ├── layouts/DocsLayout.astro      # shared sidebar, search, theme, metadata
+│   ├── pages/*.astro                 # 25 documentation pages
+│   └── styles/global.css             # Tailwind v4 + design tokens
+├── docs/media-src/overview/          # HyperFrames recipe for the tour video
+├── astro.config.mjs                  # static output + Vercel adapter
+└── package.json
+```
+
+### Editing content
+
+1. Add or edit a page in `src/pages/<slug>.astro`. Pages use `DocsLayout` with a `title`,
+   `description` and `activeNav` prop so the sidebar highlights the right entry.
+2. Register the page in the navigation inside `src/layouts/DocsLayout.astro`.
+3. Run `pnpm build` and confirm the new route and its search entries exist in the output.
+
+### Regenerating the tour video
+
+The MP4 and poster are rendered from the HTML recipe in `docs/media-src/overview/`
+(HyperFrames + local GSAP + FFmpeg):
 
 ```bash
-# Build the site and run Pagefind indexing
-pnpm build
+cd docs/media-src/overview
+npx hyperframes lint .
+npx hyperframes render . -o ../../../public/media/araxysweb-overview.mp4 --fps 30 -q high
+ffmpeg -y -ss 1.8 -i ../../../public/media/araxysweb-overview.mp4 -frames:v 1 -update 1 ../../../public/media/araxysweb-overview.png
 ```
 
-## 🔖 Version History
+---
 
-| Tag | Modules |
-|-----|---------|
-| `v0.14.0` | AWS WAF Bridge, Threat Intelligence, GraphQL Security, Headers Audit, Secrets Rotation |
-| `v0.13.0` | XXE Protection, OIDC Discovery |
-| `v0.12.0` | Malware Scanning |
-| `v0.11.0` | Prompt Injection Detection |
-| `v0.10.0` | WebAuthn / Passkeys, Redis Sentinel & Cluster, Webhook DLQ |
+## Version history
 
-## 📄 License
+| Tag | Modules added |
+|---|---|
+| `v0.14.0` | AWS WAF Bridge, Threat Intelligence Feeds, GraphQL Security, Security Headers Audit, Dynamic Secrets Rotation |
+| `v0.13.0` | XXE Protection, OIDC Discovery, Account Enumeration Prevention, automatic CSRF middleware |
+| `v0.12.0` | Malware scanning |
+| `v0.11.0` | Prompt injection detection |
+| `v0.10.0` | WebAuthn / passkeys, Redis Sentinel & Cluster, webhook DLQ |
 
-This project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.
+The library itself — source, tests and the full module/configuration reference — lives at
+[**Samuel-Urrego/Araxys**](https://github.com/Samuel-Urrego/Araxys).
 
-## 👤 Author
+---
 
-Built with 🛡️ by **Samuel Esteban Urrego Valencia**
-- [GitHub](https://github.com/Samuel-Urrego)
-- [LinkedIn](https://linkedin.com/in/samuelurrego)
+## License
+
+MIT — see [LICENSE](./LICENSE).
+
+## Author
+
+Built by **Samuel Esteban Urrego Valencia**
+· [GitHub](https://github.com/Samuel-Urrego) · [LinkedIn](https://linkedin.com/in/samuelurrego)

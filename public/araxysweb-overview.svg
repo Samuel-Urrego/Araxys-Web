@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
+<title id="t">Araxys-Web documentation site architecture</title>
+<desc id="d">Astro source pages and DocsLayout are built with astro build, indexed by Pagefind, and served as static files from Vercel to the browser.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b12"/><stop offset="1" stop-color="#05080f"/></linearGradient>
+  <radialGradient id="g1" cx="12%" cy="0%" r="65%"><stop offset="0" stop-color="#0ea5e9" stop-opacity="0.16"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2" cx="95%" cy="100%" r="60%"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.12"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#162235" stroke-width="0.6"/></pattern>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/><rect width="1280" height="640" fill="url(#grid)" opacity="0.55"/><rect width="1280" height="640" fill="url(#g1)"/><rect width="1280" height="640" fill="url(#g2)"/>
+<text x="40" y="46" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#e6edf7" text-anchor="start" letter-spacing="0.12em">ARAXYS-WEB</text>
+<rect x="252" y="24" width="14" height="28" rx="3" fill="#0ea5e9" opacity="0.2"/>
+<text x="278" y="46" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7dd3fc" text-anchor="start">How the documentation site is built &amp; shipped</text>
+<text x="40" y="74" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8fa3bd" text-anchor="start">Static Astro docs for the Araxys security library  ·  v0.14.0  ·  package.json scripts: build = astro build &amp;&amp; pagefind --site .vercel/output/static</text>
+<rect x="40" y="100" width="368" height="372" rx="14" fill="#0c1421" stroke="#1e2d42" stroke-width="1.2"/>
+<rect x="40" y="100" width="4" height="372" rx="2" fill="#38bdf8"/>
+<text x="60" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#38bdf8" text-anchor="start" letter-spacing="0.05em">1 · SOURCE</text>
+<text x="390" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b" text-anchor="end">src/ + public/</text>
+<rect x="456" y="100" width="368" height="372" rx="14" fill="#0c1421" stroke="#1e2d42" stroke-width="1.2"/>
+<rect x="456" y="100" width="4" height="372" rx="2" fill="#fbbf24"/>
+<text x="476" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="start" letter-spacing="0.05em">2 · BUILD</text>
+<text x="806" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b" text-anchor="end">pnpm build</text>
+<rect x="872" y="100" width="368" height="372" rx="14" fill="#0c1421" stroke="#1e2d42" stroke-width="1.2"/>
+<rect x="872" y="100" width="4" height="372" rx="2" fill="#34d399"/>
+<text x="892" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#34d399" text-anchor="start" letter-spacing="0.05em">3 · SERVE</text>
+<text x="1222" y="130" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b" text-anchor="end">Vercel static + edge</text>
+<rect x="60" y="148" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="76" cy="172.0" r="3.5" fill="#38bdf8"/>
+<text x="88" y="167" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">src/pages/*.astro</text>
+<text x="88" y="183" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">25 static pages: 21 module guides, intro, config, CLI, what&#x27;s new</text>
+<rect x="60" y="204" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="76" cy="228.0" r="3.5" fill="#38bdf8"/>
+<text x="88" y="223" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">DocsLayout.astro</text>
+<text x="88" y="239" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">sidebar navigation, active nav state, search box, dark theme</text>
+<rect x="60" y="260" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="76" cy="284.0" r="3.5" fill="#a78bfa"/>
+<text x="88" y="279" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">global.css</text>
+<text x="88" y="295" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">Tailwind CSS v4 utilities, design tokens, Geist + Material Symbols</text>
+<rect x="60" y="316" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="76" cy="340.0" r="3.5" fill="#38bdf8"/>
+<text x="88" y="335" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">public/</text>
+<text x="88" y="351" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">logos, favicon, and this overview diagram (served as-is)</text>
+<rect x="476" y="148" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="492" cy="172.0" r="3.5" fill="#fbbf24"/>
+<text x="504" y="167" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">astro build</text>
+<text x="504" y="183" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">pre-renders every page (output: static, adapter @astrojs/vercel)</text>
+<rect x="476" y="204" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="492" cy="228.0" r="3.5" fill="#8fa3bd"/>
+<text x="504" y="223" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">-&gt; .vercel/output/static</text>
+<text x="504" y="239" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">HTML, CSS and copied public/ assets — no server runtime</text>
+<rect x="476" y="260" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="492" cy="284.0" r="3.5" fill="#34d399"/>
+<text x="504" y="279" font-family="Consolas, ui-monospace, monospace" font-size="12.4" font-weight="700" fill="#e6edf7" text-anchor="start">pagefind --site ...</text>
+<text x="504" y="295" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">indexes the built HTML into a static, offline-capable search bundle</text>
+<rect x="476" y="316" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="492" cy="340.0" r="3.5" fill="#38bdf8"/>
+<text x="504" y="335" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#e6edf7" text-anchor="start">checks before shipping</text>
+<text x="504" y="351" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">pnpm build succeeds; pages and search index present in output</text>
+<rect x="892" y="148" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="908" cy="172.0" r="3.5" fill="#34d399"/>
+<text x="920" y="167" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#e6edf7" text-anchor="start">Vercel CDN / edge</text>
+<text x="920" y="183" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">static hosting of the build output, HTTPS by default</text>
+<rect x="892" y="204" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="908" cy="228.0" r="3.5" fill="#38bdf8"/>
+<text x="920" y="223" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#e6edf7" text-anchor="start">Browser</text>
+<text x="920" y="239" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">docs pages render instantly; Pagefind search runs client-side</text>
+<rect x="892" y="260" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="908" cy="284.0" r="3.5" fill="#a78bfa"/>
+<text x="920" y="279" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#e6edf7" text-anchor="start">v0.14.0 guides</text>
+<text x="920" y="295" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">rate limit · JWT · CSRF · honeypot · audit log · XXE</text>
+<rect x="892" y="316" width="328" height="48" rx="8" fill="#0f1a2b" stroke="#1f3350"/>
+<circle cx="908" cy="340.0" r="3.5" fill="#a78bfa"/>
+<text x="920" y="335" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="700" fill="#e6edf7" text-anchor="start">More guides</text>
+<text x="920" y="351" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#8fa3bd" text-anchor="start">malware · prompt injection · OIDC · WebAuthn · sessions · webhooks</text>
+<line x1="410" y1="286" x2="449" y2="286" stroke="#60a5fa" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="826" y1="286" x2="865" y2="286" stroke="#60a5fa" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="492" width="1200" height="112" rx="14" fill="#0c1421" stroke="#1e2d42"/>
+<rect x="40" y="492" width="4" height="112" rx="2" fill="#34d399"/>
+<text x="60" y="522" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#34d399" text-anchor="start" letter-spacing="0.14em">PAGE MAP</text>
+<text x="1240" y="522" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="end">25 pages total  ·  docs content for github.com/Samuel-Urrego/Araxys</text>
+<rect x="60" y="536" width="93.19999999999999" height="28" rx="14" fill="#0f1a2b" stroke="#38bdf8" stroke-opacity="0.5"/>
+<text x="106.6" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="middle">Introduction</text>
+<rect x="163.2" y="536" width="119.6" height="28" rx="14" fill="#0f1a2b" stroke="#38bdf8" stroke-opacity="0.5"/>
+<text x="223.0" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="middle">21 module guides</text>
+<rect x="292.79999999999995" y="536" width="99.8" height="28" rx="14" fill="#0f1a2b" stroke="#fbbf24" stroke-opacity="0.5"/>
+<text x="342.69999999999993" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24" text-anchor="middle">Configuration</text>
+<rect x="402.59999999999997" y="536" width="33.8" height="28" rx="14" fill="#0f1a2b" stroke="#fbbf24" stroke-opacity="0.5"/>
+<text x="419.49999999999994" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24" text-anchor="middle">CLI</text>
+<rect x="446.4" y="536" width="146.0" height="28" rx="14" fill="#0f1a2b" stroke="#a78bfa" stroke-opacity="0.5"/>
+<text x="519.4" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#a78bfa" text-anchor="middle">What&#x27;s New · v0.14.0</text>
+<rect x="602.4" y="536" width="113.0" height="28" rx="14" fill="#0f1a2b" stroke="#34d399" stroke-opacity="0.5"/>
+<text x="658.9" y="555" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#34d399" text-anchor="middle">Pagefind search</text>
+<text x="60" y="590" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8fa3bd" text-anchor="start">Stack: Astro 6.3 · Tailwind CSS v4 · Pagefind 1.5 · @astrojs/vercel 10 · pnpm  ·  Edit pages in src/pages/&lt;slug&gt;.astro; shared chrome lives in src/layouts/DocsLayout.astro.</text>
+</svg>
