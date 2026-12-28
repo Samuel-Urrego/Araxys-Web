@@ -12,10 +12,10 @@
   [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](./LICENSE)
 </div>
 
+https://github.com/user-attachments/assets/a7b8765c-4ef6-43ad-88f5-8b136531526a
+
 <p align="center">
-  <a href="./public/media/araxysweb-overview.mp4"><img src="./public/media/araxysweb-overview.png" alt="Watch the 12-second Araxys-Web overview" width="760"></a>
-  <br>
-  <sub><a href="./public/media/araxysweb-overview.mp4">▶ Watch the 12-second site tour (1280×720 MP4)</a></sub>
+  <sub><strong>Araxys Docs in 11 seconds</strong> · <a href="./public/media/araxysweb-overview.mp4">backup MP4</a> · <a href="./public/media/araxysweb-overview.png">poster</a> · <a href="./docs/media-src/overview/">HyperFrames recipe</a> · silent, 1280×720</sub>
 </p>
 
 ---
@@ -98,7 +98,7 @@ against that directory — if search returns nothing locally, the Pagefind step 
 │   ├── araxyslogo.png / araxyslogo-nobg.png / favicon-32x32.png
 │   ├── araxysweb-overview.svg        # architecture diagram used in this README
 │   └── media/
-│       ├── araxysweb-overview.mp4    # 12 s site tour (1280×720, H.264)
+│       ├── araxysweb-overview.mp4    # 11.2 s site tour (1280×720, H.264, silent)
 │       └── araxysweb-overview.png    # poster frame
 ├── src/
 │   ├── layouts/DocsLayout.astro      # shared sidebar, search, theme, metadata
@@ -118,14 +118,33 @@ against that directory — if search returns nothing locally, the Pagefind step 
 
 ### Regenerating the tour video
 
-The MP4 and poster are rendered from the HTML recipe in `docs/media-src/overview/`
-(HyperFrames + local GSAP + FFmpeg):
+The MP4 and poster (11.2 s, 1280×720, H.264, silent, ~4.7 MB) are rendered from the HTML
+recipe in `docs/media-src/overview/` (HyperFrames + local GSAP + bundled Geist/Inter/JetBrains
+Mono fonts + FFmpeg). The middle section shows real captures of this site, stored in
+`docs/media-src/overview/assets/site-*.png`.
 
 ```bash
+# 1. Build the site and serve the static output
+pnpm build
+python -m http.server 8791 --bind 127.0.0.1 --directory .vercel/output/static &
+
+# 2. Capture the three pages used in the video (1440x900 viewport, headless Chrome).
+#    CHROME points at any chrome-headless-shell / Chrome binary.
+CHROME="/path/to/chrome-headless-shell"
+A=docs/media-src/overview/assets
+shot() { "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1440,900 --virtual-time-budget=4000 --screenshot="$A/$1" "http://127.0.0.1:8791/$2"; }
+shot site-introduction.png ""
+shot site-audit-logging.png "audit-logging/"
+shot site-whats-new.png "whats-new/"
+
+# 3. Lint and render the composition
 cd docs/media-src/overview
 npx hyperframes lint .
 npx hyperframes render . -o ../../../public/media/araxysweb-overview.mp4 --fps 30 -q high
-ffmpeg -y -ss 1.8 -i ../../../public/media/araxysweb-overview.mp4 -frames:v 1 -update 1 ../../../public/media/araxysweb-overview.png
+
+# 4. Extract the poster frame (hero, t = 2.0 s)
+ffmpeg -y -ss 2.0 -i ../../../public/media/araxysweb-overview.mp4 -frames:v 1 -update 1 ../../../public/media/araxysweb-overview.png
 ```
 
 ---

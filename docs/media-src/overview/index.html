@@ -6,242 +6,196 @@
     <title>Araxys-Web — overview</title>
     <script src="assets/gsap.min.js"></script>
     <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist-600.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+
       :root {
-        --bg: #060a12;
-        --ink: #f1f5f9;
-        --muted: #94a3b8;
-        --dim: #64748b;
-        --cyan: #38bdf8;
-        --cyan-soft: #7dd3fc;
-        --green: #34d399;
-        --violet: #a78bfa;
-        --amber: #fbbf24;
-        --mono: "Consolas", ui-monospace, monospace;
-        --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        /* Araxys-Web design tokens (src/styles/global.css) */
+        --surface: #131313;
+        --surface-dim: #0e0e0e;
+        --surface-low: #1c1b1b;
+        --surface-container: #201f1f;
+        --surface-high: #2a2a2a;
+        --stroke: #2a2a2a;
+        --code-bg: #0b0b0b;
+        --primary: #ff0033;
+        --primary-soft: #ffb3af;
+        --tertiary: #6ed4f1;
+        --text: #ffffff;
+        --text-2: #a1a1aa;
+        --muted: #71717a;
+        --success: #4ade80;
+        --display: "Geist";
+        --body: "Inter";
+        --mono: "JetBrains Mono";
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
-      body { font-family: var(--sans); color: var(--ink); }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--surface-dim); }
+      body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: antialiased; }
       #root {
         position: relative; width: 1280px; height: 720px; overflow: hidden;
         background:
-          radial-gradient(900px 520px at 15% -10%, rgba(14, 165, 233, 0.18), transparent 62%),
-          radial-gradient(760px 480px at 96% 108%, rgba(168, 85, 247, 0.14), transparent 60%),
-          linear-gradient(180deg, #070c16 0%, #050810 100%);
-      }
-      #grid-bg {
-        position: absolute; inset: 0;
-        background-image:
-          linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-        background-size: 40px 40px;
+          radial-gradient(900px 500px at 10% -10%, rgba(255, 0, 51, 0.11), transparent 62%),
+          radial-gradient(820px 520px at 100% 112%, rgba(110, 212, 241, 0.08), transparent 60%),
+          linear-gradient(180deg, #131313 0%, #0e0e0e 100%);
       }
       .scene { position: absolute; inset: 0; }
-      #chrome { position: absolute; left: 0; top: 0; width: 100%; height: 44px; z-index: 40; }
-      #chrome .brand { position: absolute; left: 56px; top: 16px; display: flex; align-items: center; gap: 9px; }
-      #chrome .brand span { font-size: 14px; font-weight: 800; letter-spacing: 0.22em; color: #cbd5e1; }
-      #chrome .meta { position: absolute; right: 56px; top: 18px; font-size: 12px; letter-spacing: 0.08em; color: var(--dim); font-family: var(--mono); }
 
-      .s-head { position: absolute; left: 60px; top: 50px; }
-      .eyebrow { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.24em; color: var(--cyan); text-transform: uppercase; }
-      .s-title { font-size: 38px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); margin-top: 8px; line-height: 1.12; }
+      /* ── scene 1 · hero ─────────────────────────────────────────────── */
+      #s1 .hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 4px; }
+      #s1 .logo { height: 236px; width: auto; display: block; }
+      #s1 h1 { margin-top: 24px; font-family: var(--display); font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+      #s1 h1 span { color: var(--primary-soft); }
+      #s1 .tag { margin-top: 14px; font-size: 21px; color: var(--text-2); }
+      #s1 .tag b { color: var(--text); font-weight: 500; }
+      #s1 .meta { margin-top: 24px; display: flex; align-items: center; gap: 10px; }
+      #s1 .chip { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--text-2); background: var(--surface-container); border: 1px solid var(--stroke); border-radius: 6px; padding: 6px 12px; }
+      #s1 .chip.red { color: var(--primary-soft); border-color: rgba(255, 0, 51, 0.45); background: rgba(255, 0, 51, 0.1); }
+      #s1 .chip.cyan { color: var(--tertiary); border-color: rgba(110, 212, 241, 0.4); background: rgba(110, 212, 241, 0.08); }
 
-      /* scene 1 */
-      #s1 .hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 10px; }
-      #s1 .badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(12, 74, 110, 0.35); font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; color: #bae6fd; }
-      #s1 .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; }
-      #s1 h1 { margin-top: 22px; font-size: 92px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-      #s1 h1 span { color: var(--cyan-soft); }
-      #s1 .tag { margin-top: 22px; font-size: 25px; color: #cbd5e1; font-weight: 500; }
-      #s1 .pills { margin-top: 30px; display: flex; gap: 12px; }
-      #s1 .pills span { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: #c7d7ea; padding: 9px 16px; border-radius: 999px; border: 1px solid #22385a; background: #0b1524; }
+      /* ── scene 2 · real site pages ──────────────────────────────────── */
+      #frame { position: absolute; left: 50px; top: 36px; width: 1180px; height: 646px; border-radius: 12px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--stroke); box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 0, 51, 0.07); }
+      .shot { position: absolute; left: 0; top: 0; width: 1180px; height: auto; display: block; opacity: 0; }
+      #grad { position: absolute; left: 0; bottom: 0; width: 100%; height: 120px; background: linear-gradient(180deg, rgba(11, 11, 11, 0) 0%, rgba(11, 11, 11, 0.92) 78%); pointer-events: none; }
+      .cap { position: absolute; left: 20px; bottom: 18px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: rgba(28, 27, 27, 0.94); border: 1px solid var(--stroke); opacity: 0; }
+      .cap .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px rgba(255, 0, 51, 0.75); flex: none; }
+      .cap .path { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--primary-soft); }
+      .cap .txt { font-size: 15px; font-weight: 500; color: var(--text); }
+      #pages { position: absolute; right: 20px; bottom: 22px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); opacity: 0; }
 
-      /* scene 2 */
-      .chip { position: absolute; width: 160px; height: 54px; border-radius: 11px; background: linear-gradient(180deg, #101d31 0%, #0c1729 100%); border: 1px solid #22385a; display: flex; align-items: center; gap: 8px; padding: 0 11px; }
-      .chip i { width: 7px; height: 7px; border-radius: 50%; display: block; flex: none; }
-      .chip b { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-      #s2 .plus { position: absolute; left: 0; top: 486px; width: 100%; text-align: center; font-size: 17px; color: var(--muted); }
-      #s2 .plus b { color: #cbd5e1; font-weight: 600; }
-
-      /* scene 3 */
-      .fcard { position: absolute; top: 218px; width: 360px; height: 290px; border-radius: 16px; background: linear-gradient(180deg, #101d31 0%, #0b1525 100%); border: 1px solid #22385a; padding: 24px; }
-      .fcard .ftag { display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; padding: 5px 11px; border-radius: 6px; }
-      .fcard .ficon { margin-top: 20px; width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
-      .fcard .ftitle { margin-top: 18px; font-size: 27px; font-weight: 800; letter-spacing: -0.02em; }
-      .fcard .fdesc { margin-top: 10px; font-size: 16.5px; line-height: 1.5; color: var(--muted); }
-      #s3 .foot { position: absolute; left: 0; top: 548px; width: 100%; text-align: center; font-family: var(--mono); font-size: 12px; color: #5d718d; }
-
-      /* scene 4 */
-      #s4 .mark { position: absolute; left: 640px; top: 86px; width: 84px; height: 92px; margin-left: -42px; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.35)); }
-      #s4 .h1 { position: absolute; left: 0; top: 200px; width: 100%; text-align: center; font-size: 64px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
-      #s4 .h1 span { color: var(--cyan-soft); }
-      #s4 .sub { position: absolute; left: 190px; top: 290px; width: 900px; text-align: center; font-size: 21px; line-height: 1.5; color: var(--muted); }
-      #s4 .install { position: absolute; left: 400px; top: 378px; width: 480px; text-align: center; padding: 12px 18px; border-radius: 10px; background: #0c1729; border: 1px solid #234066; font-family: var(--mono); font-size: 16px; color: #dbeafe; }
-      #s4 .install b { color: var(--green); }
-      #s4 .cta { position: absolute; left: 70px; top: 472px; width: 1140px; height: 68px; border-radius: 14px; background: linear-gradient(90deg, rgba(12, 74, 110, 0.55), rgba(8, 47, 73, 0.35)); border: 1px solid rgba(56, 189, 248, 0.45); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
-      #s4 .cta .repo { font-size: 21px; font-weight: 700; color: #f0f9ff; letter-spacing: -0.01em; }
-      #s4 .cta .repo small { font-family: var(--mono); font-weight: 500; font-size: 15px; color: #7dd3fc; margin-right: 10px; }
-      #s4 .cta .go { font-size: 16px; font-weight: 700; color: #7dd3fc; }
-      #s4 .lib { position: absolute; left: 0; top: 570px; width: 100%; text-align: center; font-family: var(--mono); font-size: 13px; color: #6b809c; }
-      #s4 .lib b { color: #9db4cf; font-weight: 600; }
+      /* ── scene 3 · CTA ──────────────────────────────────────────────── */
+      #s3 .mark { position: absolute; left: 640px; top: 66px; height: 88px; width: auto; margin-left: -38px; }
+      #s3 .h1 { position: absolute; left: 0; top: 176px; width: 100%; text-align: center; font-family: var(--display); font-size: 58px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+      #s3 .h1 span { color: var(--primary-soft); }
+      #s3 .sub { position: absolute; left: 0; top: 252px; width: 100%; text-align: center; font-size: 20px; color: var(--text-2); }
+      #s3 .sub b { color: var(--text); font-weight: 500; }
+      #s3 .cta { position: absolute; left: 250px; top: 312px; width: 780px; height: 74px; border-radius: 10px; background: var(--surface-low); border: 1px solid var(--stroke); border-left: 3px solid var(--primary); display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+      #s3 .cta .rt { display: flex; flex-direction: column; }
+      #s3 .cta .rt b { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+      #s3 .cta .rt small { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+      #s3 .cta .go { margin-left: auto; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--primary-soft); }
+      #s3 .chips { position: absolute; left: 0; top: 414px; width: 100%; display: flex; justify-content: center; gap: 8px; }
+      #s3 .chips span { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--text-2); background: var(--surface-container); border: 1px solid var(--stroke); border-radius: 6px; padding: 6px 11px; }
+      #s3 .chips span.ok { color: var(--success); border-color: rgba(74, 222, 128, 0.4); }
+      #s3 .chips span.cyan { color: var(--tertiary); border-color: rgba(110, 212, 241, 0.4); }
+      #s3 .lib { position: absolute; left: 0; top: 486px; width: 100%; text-align: center; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+      #s3 .lib b { color: var(--text-2); font-weight: 500; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="araxysweb-overview" data-start="0" data-duration="12" data-width="1280" data-height="720" data-fps="30">
-      <div id="grid-bg" class="clip" data-start="0" data-duration="12" data-track-index="0"></div>
+    <div id="root" data-composition-id="araxysweb-overview" data-start="0" data-duration="11.2" data-width="1280" data-height="720" data-fps="30">
 
-      <div id="chrome" class="clip" data-start="3.2" data-duration="8.8" data-track-index="30">
-        <div class="brand">
-          <svg width="20" height="22" viewBox="0 0 120 132"><path d="M60 6 L110 25 V62 C110 92 87 113 60 125 C33 113 10 92 10 62 V25 Z" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linejoin="round"/><path d="M70 26 L40 72 H60 L50 106 L84 58 H63 Z" fill="#f87171"/></svg>
-          <span>ARAXYS-WEB</span>
-        </div>
-        <div class="meta">docs · v0.14.0 · 25 pages</div>
-      </div>
-
-      <!-- SCENE 1 · 0 – 3.2 -->
-      <section id="s1" class="scene clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <!-- ═════════ SCENE 1 · HERO (0 – 3.0s) ═════════ -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="3.0" data-track-index="1">
         <div class="hero">
           <div id="s1-inner" style="display: flex; flex-direction: column; align-items: center;">
-            <div id="s1-badge" class="badge"><i></i>DOCUMENTATION · V0.14.0</div>
+            <img id="s1-logo" class="logo" src="assets/araxys-logo.png" alt="Araxys" />
             <h1 id="s1-h1">Araxys <span>Docs</span></h1>
-            <div id="s1-tag" class="tag">Every guard, every config key, every default — documented.</div>
-            <div id="s1-pills" class="pills">
-              <span>25 pages</span><span>21 module guides</span><span>Astro 6 + Pagefind</span>
+            <div id="s1-tag" class="tag"><b>Plug &amp; Play Security for FastAPI</b> — every guard, every config key, documented.</div>
+            <div id="s1-meta" class="meta">
+              <span class="chip red">v0.14.0</span>
+              <span class="chip">25 pages</span>
+              <span class="chip cyan">21 module guides</span>
+              <span class="chip">Pagefind search</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SCENE 2 · 3.2 – 6.2 -->
-      <section id="s2" class="scene clip" data-start="3.2" data-duration="3.0" data-track-index="2">
-        <div class="s-head">
-          <div id="s2-eyebrow" class="eyebrow">Module guides</div>
-          <div id="s2-title" class="s-title">21 module guides. One place.</div>
+      <!-- ═════════ SCENE 2 · REAL SITE PAGES (3.0 – 8.1s) ═════════ -->
+      <section id="s2" class="scene clip" data-start="3.0" data-duration="5.1" data-track-index="2">
+        <div id="frame">
+          <img id="shot1" class="shot" src="assets/site-introduction.png" alt="Araxys Docs introduction page" />
+          <img id="shot2" class="shot" src="assets/site-audit-logging.png" alt="Araxys Docs audit logging page" />
+          <img id="shot3" class="shot" src="assets/site-whats-new.png" alt="Araxys Docs What's New page" />
+          <div id="grad"></div>
+          <div id="cap1" class="cap"><span class="dot"></span><span class="path">introduction</span><span class="txt">Everything Araxys protects — in three lines of code</span></div>
+          <div id="cap2" class="cap"><span class="dot"></span><span class="path">audit-logging</span><span class="txt">AES-256-GCM · PBKDF2 480k iterations · SHA-256 hash chain</span></div>
+          <div id="cap3" class="cap"><span class="dot"></span><span class="path">whats-new</span><span class="txt">v0.14 — AWS WAF, Threat Intel, GraphQL, Headers Audit, Secrets Rotation</span></div>
+          <div id="pages">25 pages · 21 module guides · 2,930 indexed words</div>
         </div>
-        <!-- chips are injected by script to keep markup compact -->
-        <div id="chips"></div>
-        <div id="s2-plus" class="plus">Plus <b>configuration</b>, <b>CLI</b> and <b>What's New</b> — <b>25 pages</b> in total.</div>
       </section>
 
-      <!-- SCENE 3 · 6.2 – 9.2 -->
-      <section id="s3" class="scene clip" data-start="6.2" data-duration="3.0" data-track-index="3">
-        <div class="s-head">
-          <div id="s3-eyebrow" class="eyebrow">The reading experience</div>
-          <div id="s3-title" class="s-title">Built for reading, fast to search.</div>
-        </div>
-        <div class="fcard clip" id="f1" style="left: 76px;" data-start="6.2" data-duration="3.0" data-track-index="3">
-          <span class="ftag" style="color: #bae6fd; background: rgba(12, 74, 110, 0.45); border: 1px solid rgba(56, 189, 248, 0.4);">SEARCH</span>
-          <div class="ficon" style="background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      <!-- ═════════ SCENE 3 · CTA (8.1 – 11.2s) ═════════ -->
+      <section id="s3" class="scene clip" data-start="8.1" data-duration="3.1" data-track-index="3">
+        <img id="s3-mark" class="mark" src="assets/araxys-mark.png" alt="Araxys shield" />
+        <div id="s3-h1" class="h1">Read the <span>docs.</span></div>
+        <div id="s3-sub" class="sub"><b>Araxys Docs</b> — 25 pages for the Araxys FastAPI security library.</div>
+        <div id="s3-cta" class="cta">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.115 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10Z"/></svg>
+          <div class="rt">
+            <b>github.com/Samuel-Urrego/Araxys-Web</b>
+            <small>Static Astro docs · Pagefind search · deployed on Vercel</small>
           </div>
-          <div class="ftitle">Pagefind search</div>
-          <div class="fdesc">A static full-text index built at deploy time. Instant results with zero backend.</div>
+          <span class="go">OPEN THE DOCS →</span>
         </div>
-        <div class="fcard clip" id="f2" style="left: 460px;" data-start="6.2" data-duration="3.0" data-track-index="3">
-          <span class="ftag" style="color: #ddd6fe; background: rgba(76, 29, 149, 0.4); border: 1px solid rgba(167, 139, 250, 0.4);">DESIGN</span>
-          <div class="ficon" style="background: rgba(167, 139, 250, 0.14); border: 1px solid rgba(167, 139, 250, 0.35);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
-          </div>
-          <div class="ftitle">Dark-first UI</div>
-          <div class="fdesc">Geist typeface, Material Symbols icons and high-contrast code blocks throughout.</div>
+        <div id="s3-chips" class="chips">
+          <span>Astro 6</span>
+          <span>Tailwind CSS v4</span>
+          <span class="cyan">Pagefind search</span>
+          <span>Vercel static</span>
+          <span class="ok">MIT</span>
         </div>
-        <div class="fcard clip" id="f3" style="left: 844px;" data-start="6.2" data-duration="3.0" data-track-index="3">
-          <span class="ftag" style="color: #a7f3d0; background: rgba(6, 78, 59, 0.4); border: 1px solid rgba(52, 211, 153, 0.4);">LAYOUT</span>
-          <div class="ficon" style="background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="4" width="13" height="16" rx="2"/><rect x="17.5" y="4" width="4" height="10" rx="1.5"/></svg>
-          </div>
-          <div class="ftitle">Responsive by default</div>
-          <div class="fdesc">44px touch targets, adaptive tables and a docs nav that works on every screen.</div>
-        </div>
-        <div id="s3-foot" class="foot">astro build && pagefind --site .vercel/output/static</div>
-      </section>
-
-      <!-- SCENE 4 · 9.2 – 12.0 -->
-      <section id="s4" class="scene clip" data-start="9.2" data-duration="2.8" data-track-index="4">
-        <svg id="s4-mark" class="mark" viewBox="0 0 120 132">
-          <path d="M60 6 L110 25 V62 C110 92 87 113 60 125 C33 113 10 92 10 62 V25 Z" fill="rgba(14,165,233,0.18)" stroke="#e2e8f0" stroke-width="7" stroke-linejoin="round" />
-          <path d="M71 26 L39 72 H59 L49 106 L85 57 H64 Z" fill="#f87171" />
-        </svg>
-        <div id="s4-h1" class="h1">Read the <span>docs.</span></div>
-        <div id="s4-sub" class="sub">Araxys-Web is the documentation site for Araxys — plug &amp; play security for FastAPI.</div>
-        <div id="s4-install" class="install"><b>$</b> pip install "araxys[redis,webauthn]"</div>
-        <div id="s4-cta" class="cta">
-          <div class="repo"><small>github.com/</small>Samuel-Urrego/Araxys-Web</div>
-          <div class="go">Open the docs →</div>
-        </div>
-        <div id="s4-lib" class="lib">Library &amp; source: <b>github.com/Samuel-Urrego/Araxys</b></div>
+        <div id="s3-lib" class="lib">Library &amp; source: <b>github.com/Samuel-Urrego/Araxys</b></div>
       </section>
     </div>
 
     <script>
-      // build the 21 guide chips
-      const guides = [
-        ["CORS", "#38bdf8"], ["CSRF", "#38bdf8"], ["Rate Limiting", "#f87171"], ["Honeypots", "#fb923c"], ["JWT Auth", "#38bdf8"], ["API Keys", "#38bdf8"], ["IP Access", "#f87171"],
-        ["Sanitization", "#f87171"], ["Secure Headers", "#38bdf8"], ["XXE", "#f87171"], ["OIDC Discovery", "#a78bfa"], ["WebAuthn", "#a78bfa"], ["Malware Scan", "#f87171"], ["Prompt Injection", "#a78bfa"],
-        ["Audit Logging", "#34d399"], ["Sessions", "#38bdf8"], ["Brute Force", "#f87171"], ["Webhooks", "#34d399"], ["OpenTelemetry", "#a78bfa"], ["Prometheus", "#34d399"], ["Redis Sentinel", "#a78bfa"],
-      ];
-      const host = document.getElementById("chips");
-      guides.forEach(([name, color], i) => {
-        const col = i % 7, row = Math.floor(i / 7);
-        const el = document.createElement("div");
-        el.className = "chip clip";
-        el.id = "chip" + i;
-        el.setAttribute("data-start", "3.2");
-        el.setAttribute("data-duration", "3.0");
-        el.setAttribute("data-track-index", "2");
-        el.style.left = (56 + col * 168) + "px";
-        el.style.top = (206 + row * 70) + "px";
-        el.innerHTML = '<i style="background:' + color + '"></i><b>' + name + '</b>';
-        host.appendChild(el);
-      });
-
       const tl = gsap.timeline({ paused: true });
 
-      // chrome
-      tl.fromTo("#chrome", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 3.2);
-      tl.to("#chrome", { opacity: 0, duration: 0.3, ease: "power1.in" }, 11.3);
-      tl.to("#grid-bg", { opacity: 0, duration: 0.3, ease: "power1.in" }, 11.6);
+      // ── SCENE 1 · hero (0 – 3.0) ───────────────────────────────────────
+      tl.fromTo("#s1-logo", { opacity: 0, scale: 0.9, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power4.out" }, 0.1);
+      tl.fromTo("#s1-h1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.38);
+      tl.fromTo("#s1-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.46, ease: "power3.out" }, 0.56);
+      tl.fromTo("#s1-meta .chip", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.07, ease: "power3.out" }, 0.76);
+      tl.to("#s1-inner", { opacity: 0, y: -14, duration: 0.24, ease: "power1.in" }, 2.76);
 
-      // ── scene 1 (0 – 3.2) ────────────────────────────────────────────────
-      tl.fromTo("#s1-badge", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
-      tl.fromTo("#s1-h1", { opacity: 0, y: 36, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power4.out" }, 0.24);
-      tl.fromTo("#s1-tag", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.62);
-      tl.fromTo("#s1-pills span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.09, ease: "power3.out" }, 0.86);
-      tl.to("#s1-inner", { opacity: 0, y: -14, duration: 0.26, ease: "power1.in" }, 2.94);
+      // ── SCENE 2 · real site pages (3.0 – 8.1) ─────────────────────────
+      const s2 = 3.0;
+      tl.fromTo("#frame", { opacity: 0, y: 26, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, s2 + 0.08);
+      tl.fromTo("#pages", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, s2 + 0.5);
 
-      // ── scene 2 (3.2 – 6.2) ──────────────────────────────────────────────
-      const s2 = 3.2;
-      tl.fromTo("#s2-eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, s2 + 0.08);
-      tl.fromTo("#s2-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, s2 + 0.16);
-      guides.forEach((_, i) => {
-        tl.fromTo("#chip" + i, { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, s2 + 0.4 + i * 0.045);
-      });
-      [1, 6, 12, 14, 20].forEach((idx, k) => {
-        tl.to("#chip" + idx, { scale: 1.07, duration: 0.18, ease: "power2.out" }, s2 + 1.5 + k * 0.16);
-        tl.to("#chip" + idx, { scale: 1, duration: 0.22, ease: "power2.inOut" }, s2 + 1.7 + k * 0.16);
-      });
-      tl.fromTo("#s2-plus", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, s2 + 1.15);
+      // shot 1 · introduction
+      tl.fromTo("#shot1", { opacity: 0, scale: 1.0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, s2 + 0.34);
+      tl.to("#shot1", { scale: 1.03, duration: 1.55, ease: "none" }, s2 + 0.34);
+      tl.to("#shot1", { opacity: 0, duration: 0.22, ease: "power1.in" }, s2 + 1.82);
+      tl.fromTo("#cap1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, s2 + 0.46);
+      tl.to("#cap1", { opacity: 0, y: -8, duration: 0.2, ease: "power1.in" }, s2 + 1.78);
 
-      // ── scene 3 (6.2 – 9.2) ──────────────────────────────────────────────
-      const s3 = 6.2;
-      tl.fromTo("#s3-eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, s3 + 0.08);
-      tl.fromTo("#s3-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, s3 + 0.16);
-      ["#f1", "#f2", "#f3"].forEach((sel, i) => {
-        tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, s3 + 0.36 + i * 0.11);
-      });
-      tl.fromTo("#s3-foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, s3 + 0.9);
+      // shot 2 · audit logging
+      tl.fromTo("#shot2", { opacity: 0, scale: 1.0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, s2 + 2.0);
+      tl.to("#shot2", { scale: 1.03, duration: 1.5, ease: "none" }, s2 + 2.0);
+      tl.to("#shot2", { opacity: 0, duration: 0.22, ease: "power1.in" }, s2 + 3.44);
+      tl.fromTo("#cap2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, s2 + 2.12);
+      tl.to("#cap2", { opacity: 0, y: -8, duration: 0.2, ease: "power1.in" }, s2 + 3.4);
 
-      // ── scene 4 (9.2 – 12.0) ─────────────────────────────────────────────
-      const s4 = 9.2;
-      tl.fromTo("#s4-mark", { opacity: 0, scale: 0.6, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power4.out" }, s4 + 0.06);
-      tl.fromTo("#s4-h1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, s4 + 0.2);
-      tl.fromTo("#s4-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, s4 + 0.38);
-      tl.fromTo("#s4-install", { opacity: 0, y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, s4 + 0.54);
-      tl.fromTo("#s4-cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, s4 + 0.7);
-      tl.fromTo("#s4-lib", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, s4 + 0.86);
-      tl.to("#s4", { opacity: 0, duration: 0.26, ease: "power1.in" }, 11.72);
+      // shot 3 · what's new
+      tl.fromTo("#shot3", { opacity: 0, scale: 1.0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, s2 + 3.62);
+      tl.to("#shot3", { scale: 1.03, duration: 1.3, ease: "none" }, s2 + 3.62);
+      tl.fromTo("#cap3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, s2 + 3.74);
+      tl.to("#s2", { opacity: 0, duration: 0.22, ease: "power1.in" }, s2 + 4.86);
+      tl.set("#s2", { opacity: 0 }, s2 + 5.08);
 
-      tl.to({}, { duration: 0.01 }, 11.99);
+      // ── SCENE 3 · CTA (8.1 – 11.2) ─────────────────────────────────────
+      const s3 = 8.1;
+      tl.fromTo("#s3-mark", { opacity: 0, scale: 0.65, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power4.out" }, s3 + 0.06);
+      tl.fromTo("#s3-h1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, s3 + 0.18);
+      tl.fromTo("#s3-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, s3 + 0.32);
+      tl.fromTo("#s3-cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.46, ease: "power3.out" }, s3 + 0.46);
+      tl.fromTo("#s3-chips span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: "power2.out" }, s3 + 0.62);
+      tl.fromTo("#s3-lib", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, s3 + 0.78);
+      tl.to("#s3-cta", { scale: 1.02, duration: 0.22, ease: "power2.out" }, s3 + 1.02);
+      tl.to("#s3-cta", { scale: 1, duration: 0.28, ease: "power2.inOut" }, s3 + 1.28);
+      tl.to("#s3", { opacity: 0, duration: 0.26, ease: "power1.in" }, 10.94);
+
+      tl.to({}, { duration: 0.01 }, 11.19);
       tl.seek(0);
       window.__timelines["araxysweb-overview"] = tl;
     </script>
